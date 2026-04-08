@@ -1,0 +1,19 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: Roboto, Arial, sans-serif;
+	background-color: #f3f4f6;
+}
+
+a {
+	color: #0b5cad;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+

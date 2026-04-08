@@ -1,0 +1,63 @@
+<section class="mission-details-page">
+	@if (loading()) {
+		<p class="status-text">Loading mission details...</p>
+	}
+
+	@if (error()) {
+		<p class="status-text error">{{ error() }}</p>
+	}
+
+	@if (!loading() && mission()) {
+		<mat-card class="details-card">
+			<mat-card-header>
+				<mat-card-title>{{ mission()!.mission_name }}</mat-card-title>
+				<mat-card-subtitle>
+					Flight #{{ mission()!.flight_number }} | Year: {{ mission()!.launch_year }}
+				</mat-card-subtitle>
+			</mat-card-header>
+
+			<img
+				mat-card-image
+				[src]="mission()!.links.mission_patch_small || 'https://via.placeholder.com/320x180?text=No+Patch'"
+				[alt]="mission()!.mission_name"
+			/>
+
+			<mat-card-content>
+				<p>
+					<strong>Rocket Name:</strong> {{ mission()!.rocket.rocket_name }}
+				</p>
+				<p>
+					<strong>Rocket Type:</strong> {{ mission()!.rocket.rocket_type }}
+				</p>
+				<p>
+					<strong>Details:</strong> {{ mission()!.details || 'No details available.' }}
+				</p>
+
+				@switch (hasAnyLinks()) {
+					@case (true) {
+						<div class="links-section">
+							<h3>Links</h3>
+							@if (mission()!.links.article_link) {
+								<a [href]="mission()!.links.article_link" target="_blank" rel="noopener">Article</a>
+							}
+							@if (mission()!.links.wikipedia) {
+								<a [href]="mission()!.links.wikipedia" target="_blank" rel="noopener">Wikipedia</a>
+							}
+							@if (mission()!.links.video_link) {
+								<a [href]="mission()!.links.video_link" target="_blank" rel="noopener">Video</a>
+							}
+						</div>
+					}
+					@default {
+						<p>No external links available for this mission.</p>
+					}
+				}
+			</mat-card-content>
+
+			<mat-card-actions>
+				<button mat-raised-button color="primary" (click)="goBack()">Back to Missions</button>
+			</mat-card-actions>
+		</mat-card>
+	}
+</section>
+

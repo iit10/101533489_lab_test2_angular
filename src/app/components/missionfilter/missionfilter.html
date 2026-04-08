@@ -1,0 +1,12 @@
+<section class="filter-container">
+	<mat-form-field appearance="outline" class="filter-field">
+		<mat-label>Filter by launch year</mat-label>
+		<mat-select [formControl]="yearControl" (selectionChange)="onYearSelectionChange()">
+			<mat-option value="all">All years</mat-option>
+			@for (year of years; track year) {
+				<mat-option [value]="year">{{ year }}</mat-option>
+			}
+		</mat-select>
+	</mat-form-field>
+</section>
+

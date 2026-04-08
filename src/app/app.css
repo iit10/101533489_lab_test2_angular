@@ -1,0 +1,40 @@
+:host {
+	display: block;
+}
+
+.app-shell {
+	min-height: 100vh;
+}
+
+.app-header {
+	background: #111827;
+	color: #f3f4f6;
+	padding: 20px;
+	text-align: center;
+}
+
+.app-header h1 {
+	margin: 0;
+	font-size: 1.4rem;
+}
+
+.app-header p {
+	margin: 8px 0 0;
+}
+
+.app-content {
+	margin: 0 auto;
+	max-width: 1200px;
+	padding: 20px;
+}
+
+@media (max-width: 768px) {
+	.app-header h1 {
+		font-size: 1.1rem;
+	}
+
+	.app-content {
+		padding: 14px;
+	}
+}
+

@@ -1,0 +1,49 @@
+<section class="mission-list-page">
+	<app-missionfilter [years]="years()" (yearChange)="onYearChanged($event)"></app-missionfilter>
+
+	@if (loading()) {
+		<p class="status-text">Loading missions...</p>
+	}
+
+	@if (error()) {
+		<p class="status-text error">{{ error() }}</p>
+	}
+
+	@if (!loading() && !error()) {
+		<div class="missions-grid">
+			@for (mission of missions(); track mission.flight_number) {
+				<mat-card class="mission-card">
+					<mat-card-header>
+						<mat-card-title>{{ mission.mission_name }}</mat-card-title>
+						<mat-card-subtitle>
+							Flight #{{ mission.flight_number }} | Year: {{ mission.launch_year }}
+						</mat-card-subtitle>
+					</mat-card-header>
+
+					<img
+						mat-card-image
+						[src]="mission.links.mission_patch_small || 'https://via.placeholder.com/320x180?text=No+Patch'"
+						[alt]="mission.mission_name"
+					/>
+
+					<mat-card-content>
+						<p>
+							<strong>Rocket:</strong>
+							{{ mission.rocket.rocket_name }} ({{ mission.rocket.rocket_type }})
+						</p>
+						<p>
+							{{ mission.details || 'No mission details available.' }}
+						</p>
+					</mat-card-content>
+
+					<mat-card-actions>
+						<button mat-raised-button color="primary" [routerLink]="['/missions', mission.flight_number]">
+							View Details
+						</button>
+					</mat-card-actions>
+				</mat-card>
+			}
+		</div>
+	}
+</section>
+

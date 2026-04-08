@@ -1,0 +1,28 @@
+.mission-details-page {
+	display: flex;
+	justify-content: center;
+}
+
+.details-card {
+	width: 100%;
+	max-width: 760px;
+}
+
+.status-text {
+	margin: 8px 0 16px;
+}
+
+.error {
+	color: #b00020;
+}
+
+.links-section {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.links-section a {
+	width: fit-content;
+}
+

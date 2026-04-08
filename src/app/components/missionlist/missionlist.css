@@ -1,0 +1,22 @@
+.mission-list-page {
+	width: 100%;
+}
+
+.missions-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.mission-card {
+	height: 100%;
+}
+
+.status-text {
+	margin: 8px 0 16px;
+}
+
+.error {
+	color: #b00020;
+}
+
